@@ -20,7 +20,9 @@
 
 ## 修改
 
-- 版面 `share-image.js` 的來源是 `doodle-brand/tools/share-image/share-image.js`。先改那裡，再執行 `npm run brand:sync`。
+- 版面 `share-image.js` 的來源是 `doodle-brand/tools/share-image/share-image.js`。只改那裡，GitHub 每天 09:27 會自動同步並上線；急的話到 Actions 手動執行「部署到 GitHub Pages」。
+- 推送時會檢查素材，和 `doodle-brand` 不一致就不部署。登入頁、404 範本有變時不會自動套用，每日同步會失敗提醒，要手動改。
+- 版面改了之後，這個工具自己的預覽圖 `assets/share.png` 不會自動重做，要用工具重新下載一張換上。
 - 登入頁與 404 頁沿用 `doodle-brand` 範本。
 - 本機預覽：`npm start`，需要同一層有 `doodle-portal/`。
 - 檢查：`npm test`。推送 `main` 會自動部署到 GitHub Pages。

@@ -1,0 +1,410 @@
+/*
+ * 密碼畫面。樣式沿用塗鴉牆後台登入頁（public-doodle-bouncy-entrance/public/admin.css），
+ * 全部限定在 #gate 範圍內，不影響入口網站本身。
+ */
+
+/* 鎖定時只顯示密碼畫面；解鎖後整個 #gate 會被移除 */
+.gate-locked .page-shell,
+.gate-locked .skip-link { display: none; }
+html:not(.gate-locked) #gate { display: none; }
+
+#gate {
+  --heading-font: "Sarasa Mono TC", "GenSekiGothic TW", "Microsoft JhengHei", system-ui, sans-serif;
+  --body-font: "GenSekiGothic TW", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --pink: #e35097;
+  --teal: #40c2c2;
+  font-family: var(--body-font);
+}
+#gate h1, #gate p { margin: 0; }
+#gate button { font: inherit; cursor: pointer; }
+
+/* 頁尾的「鎖定這台裝置」按鈕 */
+.gate-lock-btn {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.gate-lock-btn:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+
+/* 「忘記密碼」說明框：佔原本「或／開啟大螢幕公播」的高度，讓卡片和另外兩站一樣大 */
+#gate .gate-help {
+  min-height: calc(13px * 1.5 + 16px + 46px);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 16px;
+  border: 1.5px dashed var(--rule);
+  border-radius: 10px;
+  color: var(--gate-muted);
+  font-size: 14px;
+  text-align: center;
+}
+#gate .gate-help strong {
+  color: var(--ink);
+  font: 700 15px var(--heading-font);
+}
+
+/* ---- 以下沿用塗鴉牆登入頁 ---- */
+.brand-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#gate {
+  --teal-ink: #006f73;
+  --paper: #f6f8f7;
+  --surface: #ffffff;
+  --ink: #414141;
+  --gate-muted: #595959;
+  --rule: #d3d8d7;
+  --danger-bg: #fee2e2;
+  --danger-ink: #b91c1c;
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: clamp(16px, 3.5vw, 40px);
+  background: linear-gradient(
+    180deg,
+    rgba(64, 194, 194, 0.34) 0%,
+    rgba(64, 194, 194, 0.08) 22%,
+    var(--paper) 42%
+  );
+  color: var(--ink);
+  line-height: 1.5;
+}
+#gate .shell {
+  width: min(960px, 100%);
+  min-height: 530px; /* 三站登入卡片高度一致，對應 doodle-brand tokens 的 --login-card-height */
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.95fr);
+  background: var(--surface);
+  border: 1.5px solid var(--rule);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(25, 57, 56, 0.09);
+}
+#gate .brand-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(24px, 3.5vw, 40px);
+  background: linear-gradient(
+    180deg,
+    rgba(64, 194, 194, 0.24) 0%,
+    rgba(246, 248, 247, 0.92) 48%,
+    var(--paper) 100%
+  );
+  border-right: 1px solid var(--rule);
+  overflow: hidden;
+}
+#gate .rings {
+  position: absolute;
+  top: -12px;
+  right: -24px;
+  width: 310px;
+  height: auto;
+  pointer-events: none;
+  opacity: 0.72;
+}
+#gate .kicker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 14px var(--heading-font);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+#gate .marker {
+  width: 10px;
+  height: 16px;
+  background: var(--pink);
+  border-radius: 2px;
+}
+#gate .mascots {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: transparent;
+}
+#gate .mascots svg {
+  display: block;
+  width: auto;
+}
+#gate .mascots .bezier { height: 54px; }
+#gate .mascots .clipdrop { height: 46px; }
+#gate .bezier .leg-a {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: gate-dangle 1.05s ease-in-out infinite alternate;
+}
+#gate .bezier .leg-b {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: gate-dangle 1.05s ease-in-out infinite alternate-reverse;
+}
+#gate .runner {
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+  opacity: 0;
+  animation: gate-runner-cameo 14s linear infinite;
+}
+#gate .runner svg {
+  display: block;
+  width: 44px;
+  height: auto;
+  transform-origin: center bottom;
+  animation: gate-runner-hop 0.19s ease-out infinite alternate;
+}
+#gate .runner .run-enter {
+  width: 38px;
+  animation-delay: -0.11s;
+}
+#gate .hero-art {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 6px 0;
+}
+#gate .hero-art svg {
+  display: block;
+  width: min(100%, 380px);
+  height: auto;
+}
+#gate .slogan {
+  position: relative;
+  margin: 0;
+  font: 700 15px var(--heading-font);
+  letter-spacing: 0.12em;
+  color: var(--teal-ink);
+}
+#gate .credit {
+  position: relative;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--gate-muted);
+}
+#gate .card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: clamp(24px, 3.8vw, 44px);
+}
+#gate .lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+#gate .lockup svg {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+#gate h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 0;
+  font: 700 26px / 1.25 var(--heading-font);
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+#gate .lead {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--gate-muted);
+}
+#gate-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 4px;
+}
+#gate .field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#gate .field label {
+  font: 700 15px var(--heading-font);
+  color: var(--ink);
+}
+#gate .pass-wrap {
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+#gate .pass-wrap:focus-within {
+  border-color: var(--teal-ink);
+  box-shadow: 0 0 0 3px rgba(0, 111, 115, 0.18);
+  background: var(--surface);
+}
+#gate .pass-wrap:has(#gate-password[aria-invalid="true"]) {
+  border-color: var(--danger-ink);
+}
+#gate-password {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 0;
+  background: transparent;
+  font: 400 16px var(--body-font);
+  color: var(--ink);
+}
+#gate-password:focus { outline: none; }
+#gate .eye {
+  flex: 0 0 46px;
+  min-height: 46px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-left: 1px solid var(--rule);
+  background: transparent;
+  color: var(--gate-muted);
+  cursor: pointer;
+  border-radius: 0 9px 9px 0;
+}
+#gate .eye .icon-hide,
+#gate .eye[aria-pressed="true"] .icon-show { display: none; }
+#gate .eye[aria-pressed="true"] .icon-hide { display: block; }
+#gate .eye:enabled:hover {
+  color: var(--ink);
+  border-color: var(--rule);
+  background: rgba(64, 194, 194, 0.12);
+}
+#gate .eye:focus-visible {
+  outline: 3px solid var(--teal-ink);
+  outline-offset: -3px;
+}
+#gate .hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--gate-muted);
+}
+#gate #gate-error {
+  margin: 0;
+  padding: 10px 12px;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  font: 700 14px / 1.4 var(--body-font);
+}
+#gate #gate-error:not(:empty) { display: flex; }
+#gate .submit {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: var(--teal);
+  color: #193938;
+  font: 700 16px var(--heading-font);
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+#gate .submit:enabled:hover {
+  background: #35b4b4;
+  border-color: var(--ink);
+  color: #193938;
+}
+#gate .submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+#gate .submit:focus-visible,
+#gate .secondary:focus-visible {
+  outline: 3px solid var(--teal-ink);
+  outline-offset: 2px;
+}
+#gate .divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gate-muted);
+  font-size: 13px;
+}
+#gate .divider::before,
+#gate .divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed var(--rule);
+}
+#gate .secondary {
+  min-height: 46px;
+  padding: 10px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 15px var(--heading-font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+#gate .secondary:hover {
+  border-color: var(--ink);
+  background: rgba(64, 194, 194, 0.14);
+}
+@keyframes gate-dangle {
+  from { transform: rotate(-14deg); }
+  to { transform: rotate(28deg); }
+}
+@keyframes gate-runner-hop {
+  from { transform: translateY(0) rotate(9deg) scaleY(0.94); }
+  to { transform: translateY(-12px) rotate(14deg) scaleY(1.05); }
+}
+@keyframes gate-runner-cameo {
+  0%, 78% { transform: translate3d(-110px, 0, 0); opacity: 0; }
+  81%, 96% { opacity: 0.92; }
+  100% { transform: translate3d(520px, 0, 0); opacity: 0; }
+}
+@media (max-width: 820px) {
+  #gate .shell { grid-template-columns: 1fr; }
+  #gate .brand-panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  #gate .hero-art svg { width: min(82%, 260px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #gate .runner { display: none; }
+  #gate .bezier .leg-a, #gate .bezier .leg-b { animation: none; }
+}

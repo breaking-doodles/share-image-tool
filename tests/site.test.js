@@ -1,0 +1,35 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+
+const read = (name) => readFileSync(new URL(`../${name}`, import.meta.url), "utf8");
+const exists = (name) => existsSync(new URL(`../${name}`, import.meta.url));
+
+test("頁面一開始是鎖定狀態，密碼設定只從入口網站讀", () => {
+  assert.match(read("index.html"), /<html[^>]*class="gate-locked"/);
+  assert.match(read("gate.js"), /import\("\/doodle-portal\/gate-config\.js"\)/);
+  assert.ok(!exists("gate-config.js"), "不要在這裡另存一份密碼設定");
+});
+
+test("頁面、樣式和版面程式引用的檔案都存在，沒有外部資源", () => {
+  const refs = [...read("index.html").matchAll(/\b(?:href|src)="([^"#][^"]*)"/g)].map((m) => m[1]);
+  for (const ref of refs) {
+    assert.doesNotMatch(ref, /^https?:/);
+    if (!ref.startsWith("/doodle-portal/")) assert.ok(exists(ref), ref);
+  }
+  const fonts = [...read("styles/fonts.css").matchAll(/url\(([^)]+)\)/g)].map((m) => m[1].replace(/['"]/g, ""));
+  assert.ok(fonts.length > 100);
+  for (const ref of fonts) {
+    assert.match(ref, /^\.\.\/fonts\//, `字檔要用相對路徑：${ref}`);
+    assert.ok(exists(ref.slice(3)), ref);
+  }
+  for (const [, ref] of read("share-image.js").matchAll(/"((?:logo|shapes|mascots)\/[\w-]+)"/g)) assert.ok(exists(`assets/${ref}.svg`), ref);
+});
+
+test("分享標籤和 1200 × 630 預覽圖都在", () => {
+  assert.match(read("index.html"), /property="og:image" content="https:\/\/breaking-doodles\.github\.io\/share-image-tool\/assets\/share\.png"/);
+  const png = readFileSync(new URL("../assets/share.png", import.meta.url));
+  assert.equal(png.toString("ascii", 1, 4), "PNG");
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
+});

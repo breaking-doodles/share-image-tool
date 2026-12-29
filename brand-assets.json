@@ -1,0 +1,60 @@
+[
+  {
+    "local": "assets/logo/wordmark-zh.svg",
+    "brand": "assets/logo/wordmark-zh.svg",
+    "sha256": "478125d42adbb356795d4e6c5166eddef34fdc5cb8a365760888c6b62e0d5101"
+  },
+  {
+    "local": "assets/logo/logo-mark.svg",
+    "brand": "assets/logo/logo-mark.svg",
+    "sha256": "0bbd79c373c81830470d45fb79c7152c5ca7a6b753dc16ca1c2c737a961f47f8"
+  },
+  {
+    "local": "assets/logo/favicon.svg",
+    "brand": "assets/logo/favicon.svg",
+    "sha256": "4561fcf1ce8bfca636f61ffeced29e777c10fd4ba63ace9f466857df7a52fb60"
+  },
+  {
+    "local": "assets/shapes/ring-dotted-pink.svg",
+    "brand": "assets/shapes/ring-dotted-pink.svg",
+    "sha256": "5282a58ee68a1bc6f76143ca337af5550e1a7496a2502b6f3eaca017845825c8"
+  },
+  {
+    "local": "assets/shapes/starburst.svg",
+    "brand": "assets/shapes/starburst.svg",
+    "sha256": "d03dd3d85a53363b43b5d4bf8eaaf8d812e36c608689b32449f00208f6b914cc"
+  },
+  {
+    "local": "assets/mascots/bezier-sticker.svg",
+    "brand": "assets/mascots/bezier-sticker.svg",
+    "sha256": "f4e994fd8dc97906a4dacca749f529545638452283f255cff05a91e5c20d73c8"
+  },
+  {
+    "local": "assets/mascots/clipdrop-sticker.svg",
+    "brand": "assets/mascots/clipdrop-sticker.svg",
+    "sha256": "e34e86aa0092ae41749217aa1097cf32d87dbc749572861eb0bcab7e00fb559a"
+  },
+  {
+    "local": "share-image.js",
+    "brand": "tools/share-image/share-image.js",
+    "sha256": "12f71bf260d5fc5458e0f70df44446fbbd1ccc0066ededc8080573304be849fa"
+  },
+  {
+    "local": "styles/gate.css",
+    "brand": "templates/login/login.css",
+    "sha256": "30e92533ffe16b37e2181f23115dd7538f25c8b263ee18267326985d60919642",
+    "localSha256": "f09078c6328c0ba45abd1c32fe47e811c93e4c34f3b60482f93c5f797f735adc"
+  },
+  {
+    "local": "404.html",
+    "brand": "templates/404/index.html",
+    "sha256": "e8bd4adaf2bdf2d7255db6f97768eb1d11dde218c9576a213ed92a0181f2b984",
+    "localSha256": "353c691340bc7c8ec77d18b6e8655052804938aac229d021b3dcb9c1b1a7846b"
+  },
+  {
+    "local": "index.html",
+    "brand": "templates/login/index.html",
+    "sha256": "fdd99c4f13e3d790b332271a945698810ad061495782f30b992ca41c88eae3fd",
+    "brandOnly": true
+  }
+]

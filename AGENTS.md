@@ -2,6 +2,7 @@
 
 - 用繁體中文寫說明與註解，說明要簡單好懂。先讀 `README.md`。
 - 不直接改 `main`：先開分支，通過 `npm test` 再合併。推送 `main` 會直接更新線上，推送前先取得使用者同意。
+- 組織團隊 `idea` 對這個倉庫有 **Maintain** 權限，可以直接推送，所以更要遵守：先開分支，再發 Pull Request，通過檢查才合併到 `main`。新倉庫也要給 `idea` 同樣權限。
 - 純靜態網站，不加框架、不需要建置、不載入外部資源。
 - 這是**公開倉庫**，不要放密碼或金鑰。不要另存 `gate-config.js`，密碼設定只從入口網站讀。
 - `share-image.js` 和 `assets/` 的 SVG 從 `../doodle-brand/` 複製，不要直接改。上線前先跑 `npm run brand:check`。

@@ -22,6 +22,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/kit.css">
   <link rel="stylesheet" href="styles/gate.css">
   <link rel="stylesheet" href="styles/tool.css">
 </head>
@@ -146,11 +147,12 @@
     </div>
   </div>
   <div class="page-shell">
-    <header class="tool-header">
-      <img src="assets/logo/logo-mark.svg" alt="" width="48" height="46">
-      <img src="assets/logo/wordmark-zh.svg" alt="亂入中" width="104" height="38">
-      <h1>分享圖工具</h1>
-      <a class="back" href="/doodle-portal/">回入口網站</a>
+    <header class="kit-header">
+      <img src="assets/logo/logo-mark.svg" alt="">
+      <img src="assets/logo/wordmark-zh.svg" alt="亂入中">
+      <img src="assets/shapes/arrow-long.svg" alt="">
+      <h1 class="kit-title">分享圖工具</h1>
+      <a class="kit-back" href="/doodle-portal/">回入口網站</a>
     </header>
 
     <main class="tool">
@@ -179,11 +181,18 @@
       </section>
     </main>
 
-    <footer class="portal-footer">展覽「亂入中 Breaking Doodles」工作人員專用</footer>
+    <!-- 頁尾右邊預設放系所署名，加上 is-slogan 換成英文標語。 -->
+    <!-- portal-footer 留給 gate.js 放「鎖定這台裝置」按鈕。 -->
+    <footer class="kit-footer portal-footer">
+      <span>© <span data-year>2026</span> 亂入中 Breaking Doodles. All rights reserved.</span>
+      <span class="kit-credit">國立雲林科技大學 數位媒體設計系 · 116 級畢業製作</span>
+      <span class="kit-slogan">SKETCH. COLLIDE. CREATE.</span>
+    </footer>
   </div>
 
   <script src="share-image.js"></script>
   <script type="module" src="gate.js"></script>
+  <script type="module" src="year.js"></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

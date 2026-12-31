@@ -63,7 +63,16 @@ function showGate() {
     }
     submit.disabled = true;
     submit.textContent = "確認中…";
-    const matched = await checkPassword(input.value, config);
+    let matched;
+    try {
+      matched = await checkPassword(input.value, config);
+    } catch {
+      // 瀏覽器只在 https 或 localhost 開放加密功能，用區網網址開啟時會走到這裡。
+      submit.disabled = false;
+      submit.textContent = label;
+      error.textContent = "這個網址不能確認密碼，請改用 https 的網址開啟。";
+      return;
+    }
     if (matched) {
       remember(config, matched);
       unlock();

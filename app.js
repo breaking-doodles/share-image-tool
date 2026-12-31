@@ -5,8 +5,10 @@ const canvas = $("canvas");
 const nameInput = $("name");
 const descriptionInput = $("description");
 const download = $("download");
+// 每次重畫都換一個編號。等圖片載入後，用編號判斷輸入內容是否又變了。
 let turn = 0;
 
+// 重畫期間先停用下載，避免用新檔名下載到上一張圖。
 async function render() {
   const mine = ++turn;
   download.disabled = true;
@@ -16,6 +18,7 @@ async function render() {
     // 每次畫在新的畫布，打字很快時舊的結果不會蓋掉新的。
     const next = document.createElement("canvas");
     const fit = await draw(next, { name, description, assets: "assets/", isCurrent: () => mine === turn });
+    // draw 發現有更新的請求會回傳 null。這裡再核對一次，連提示文字也只用最新結果。
     if (!fit || mine !== turn) return;
     canvas.getContext("2d").drawImage(next, 0, 0);
     canvas.setAttribute("aria-label", `分享圖預覽：${name}，${description}`);
@@ -28,6 +31,7 @@ async function render() {
   }
 }
 
+// 空字串代表欄位通過檢查，要一起清掉提示和螢幕閱讀器用的錯誤標記。
 function showNote(input, id, text) {
   $(id).textContent = text;
   input.toggleAttribute("aria-invalid", Boolean(text));
@@ -37,6 +41,7 @@ function showNote(input, id, text) {
 function fill(site) {
   nameInput.value = site.name;
   descriptionInput.value = site.description;
+  // 直接指定欄位的值不會觸發 input 事件，所以帶入範例後要自己重畫。
   render();
 }
 
@@ -64,6 +69,7 @@ $("share-form").addEventListener("submit", (event) => {
     link.href = URL.createObjectURL(blob);
     link.download = filename;
     link.click();
+    // 先讓瀏覽器開始下載，再釋放這張圖的暫時網址。
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }, "image/png");
 });

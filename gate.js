@@ -9,6 +9,7 @@ let config;
 const root = document.documentElement;
 const gateEl = document.getElementById("gate");
 
+// 移除鎖定狀態後，gate.css 就會顯示工具。登入畫面也會從頁面移除。
 function unlock() {
   root.classList.remove("gate-locked");
   gateEl?.remove();
@@ -27,11 +28,13 @@ function addLockButton() {
   btn.textContent = "鎖定這台裝置";
   btn.addEventListener("click", () => {
     forget();
+    // 解鎖時已移除登入表單，重新載入才能用 index.html 還原。
     location.reload();
   });
   footer.append(btn);
 }
 
+// 頁面一開始就顯示登入表單。讀到設定且需要登入時，才在這裡綁定事件。
 function showGate() {
   const form = document.getElementById("gate-form");
   const input = document.getElementById("gate-password");
@@ -87,6 +90,7 @@ function showGate() {
 }
 
 try {
+  // 路徑從網站根目錄算起。本機預覽時由 tools/preview.mjs 對應到隔壁的入口網站專案。
   ({ gate: config } = await import("/doodle-portal/gate-config.js"));
   if (isRemembered(config)) unlock();
   else showGate();

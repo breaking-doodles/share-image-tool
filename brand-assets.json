@@ -48,8 +48,8 @@
   {
     "local": "404.html",
     "brand": "templates/404/index.html",
-    "sha256": "2a116feae2a4001ffa7d13f453c3d3f51045e83151959ebdbefd31acb53000c5",
-    "localSha256": "c3fd04cd08f635aac614ea7c21816caf23ae86339fc24bdf2fdc09fd38d5dbad"
+    "sha256": "9ca6b9348a985c06d3c9394e15138f386c894dd483f74a1a269676702c53d983",
+    "localSha256": "9ce3d70d1da0be314a8dc2918f992d184dba7748c671344cfc4dadd12618f9c7"
   },
   {
     "local": "index.html",

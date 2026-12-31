@@ -55,6 +55,11 @@ $("share-form").addEventListener("submit", (event) => {
   if (download.disabled) return;
   const filename = `亂入中-${nameInput.value.trim().replace(/[\\/:*?"<>|]/g, "-")}.png`;
   canvas.toBlob((blob) => {
+    if (!blob) {
+      $("error").textContent = "圖片產生失敗，請重新整理再試。";
+      return;
+    }
+    $("error").textContent = "";
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
     link.download = filename;

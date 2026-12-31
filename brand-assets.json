@@ -91,5 +91,10 @@
     "local": "assets/shapes/halftone.svg",
     "brand": "assets/shapes/halftone.svg",
     "sha256": "b81ea1a0aa4f47bde2aa721a15558bf7320dced4fc3be3daa6c69c73f2ac77a9"
+  },
+  {
+    "local": "assets/mascots/snack-bag.svg",
+    "brand": "assets/mascots/snack-bag.svg",
+    "sha256": "d59cf3dc976e93da26c9f62cbf332e465cae4085a521fd7a46c18b9d37d48bf7"
   }
 ]
